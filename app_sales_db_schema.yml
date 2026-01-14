@@ -1,0 +1,174 @@
+database: app_sales_db
+tables:
+  categories:
+    columns:
+      - name: category_id
+        type: integer
+        nullable: false
+        default: "nextval('categories_category_id_seq'::regclass)"
+      - name: category_name
+        type: character varying
+        nullable: false
+      - name: description
+        type: text
+        nullable: true
+    primary_key: [category_id]
+    foreign_keys: []
+    constraints:
+      - name: 2200_16386_1_not_null
+        type: CHECK
+      - name: 2200_16386_2_not_null
+        type: CHECK
+
+  customers:
+    columns:
+      - name: customer_id
+        type: integer
+        nullable: false
+        default: "nextval('customers_customer_id_seq'::regclass)"
+      - name: first_name
+        type: character varying
+        nullable: false
+      - name: last_name
+        type: character varying
+        nullable: false
+      - name: email
+        type: character varying
+        nullable: false
+      - name: phone
+        type: character varying
+        nullable: true
+      - name: address
+        type: text
+        nullable: true
+      - name: city
+        type: character varying
+        nullable: true
+      - name: country
+        type: character varying
+        nullable: true
+    primary_key: [customer_id]
+    foreign_keys: []
+    constraints:
+      - name: customers_email_key
+        type: UNIQUE
+      - name: 2200_16409_1_not_null
+        type: CHECK
+      - name: 2200_16409_2_not_null
+        type: CHECK
+      - name: 2200_16409_3_not_null
+        type: CHECK
+      - name: 2200_16409_4_not_null
+        type: CHECK
+
+  products:
+    columns:
+      - name: product_id
+        type: integer
+        nullable: false
+        default: "nextval('products_product_id_seq'::regclass)"
+      - name: product_name
+        type: character varying
+        nullable: false
+      - name: description
+        type: text
+        nullable: true
+      - name: price
+        type: numeric
+        nullable: false
+      - name: stock
+        type: integer
+        nullable: false
+      - name: category_id
+        type: integer
+        nullable: true
+    primary_key: [product_id]
+    foreign_keys:
+      - name: FK_9a5f6868c96e0069e699f33e124
+        columns: [category_id]
+        references:
+          table: categories
+          columns: [category_id]
+    constraints:
+      - name: 2200_16395_1_not_null
+        type: CHECK
+      - name: 2200_16395_2_not_null
+        type: CHECK
+      - name: 2200_16395_4_not_null
+        type: CHECK
+      - name: 2200_16395_5_not_null
+        type: CHECK
+
+  orders:
+    columns:
+      - name: order_id
+        type: integer
+        nullable: false
+        default: "nextval('orders_order_id_seq'::regclass)"
+      - name: customer_id
+        type: integer
+        nullable: true
+      - name: order_date
+        type: timestamp without time zone
+        nullable: false
+        default: now()
+      - name: status
+        type: character varying
+        nullable: false
+    primary_key: [order_id]
+    foreign_keys:
+      - name: FK_772d0ce0473ac2ccfa26060dbe9
+        columns: [customer_id]
+        references:
+          table: customers
+          columns: [customer_id]
+    constraints:
+      - name: 2200_16420_1_not_null
+        type: CHECK
+      - name: 2200_16420_3_not_null
+        type: CHECK
+      - name: 2200_16420_4_not_null
+        type: CHECK
+
+  order_items:
+    columns:
+      - name: order_item_id
+        type: integer
+        nullable: false
+        default: "nextval('order_items_order_item_id_seq'::regclass)"
+      - name: order_id
+        type: integer
+        nullable: true
+      - name: product_id
+        type: integer
+        nullable: true
+      - name: quantity
+        type: integer
+        nullable: false
+      - name: unit_price
+        type: numeric
+        nullable: false
+    primary_key: [order_item_id]
+    foreign_keys:
+      - name: FK_145532db85752b29c57d2b7b1f1
+        columns: [order_id]
+        references:
+          table: orders
+          columns: [order_id]
+      - name: FK_9263386c35b6b242540f9493b00
+        columns: [product_id]
+        references:
+          table: products
+          columns: [product_id]
+    constraints:
+      - name: 2200_16433_1_not_null
+        type: CHECK
+      - name: 2200_16433_4_not_null
+        type: CHECK
+      - name: 2200_16433_5_not_null
+        type: CHECK
+
+metadata:
+  extracted_from: host.docker.internal:5436/app_sales_db
+  extraction_method: psql via docker
+  generated_by: mcp assistant
