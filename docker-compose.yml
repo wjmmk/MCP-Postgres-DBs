@@ -1,0 +1,21 @@
+networks:
+  backend-network:
+    driver: bridge
+
+services:
+  postgresdb:
+    image: postgres:17
+    container_name: app_sales_db
+    restart: always
+    ports:
+      - '5436:5436'
+    environment:
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - PGPORT=${PGPORT}
+    volumes:
+      - './app_sales_initial_db.sql:/docker-entrypoint-initdb.d/app_sales_initial_db.sql'
+    networks:
+      - backend-network
